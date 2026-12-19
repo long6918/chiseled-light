@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凿光 · 第九次显影 — 第六届粤港澳大湾区大学生艺术节 互动叙事作品</title>
+<meta name="description" content="《凿光·第九次显影》：一部发生在广州陈家祠的分支互动叙事。14 个节点、3 条路线、4 个结局。广东培正学院 外院创设。">
+<meta property="og:title" content="凿光 · 第九次显影">
+<meta property="og:description" content="陈家祠的屋脊本该有九段浮雕。第九段被凿掉了。你有一个夜晚，把它重新显影一次。">
+<meta property="og:image" content="media/hero.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23be3a2b'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E凿%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6efe0; --paper2:#fbf7ec; --ink:#1b1916; --ink2:#3d3a34;
+    --red:#be3a2b; --gold:#c09a2e; --indigo:#24405b; --grey:#7a7162;
+    --serif:"Noto Serif SC","Songti SC","SimSun","STSong",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);line-height:1.75;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(27,25,22,.06) 1px,transparent 1px);
+    background-size:6px 6px;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(246,239,224,.94);backdrop-filter:blur(6px);
+       border-bottom:2px solid var(--ink)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:18px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+  .links{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .links a{text-decoration:none;font-size:13.5px;letter-spacing:.06em;padding:6px 10px;border:2px solid transparent}
+  .links a:hover{border-bottom-color:var(--red)}
+  .links a.go{background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:6px 14px;margin-left:8px;
+              box-shadow:3px 3px 0 rgba(27,25,22,.35)}
+  .links a.go:hover{background:var(--red);border-color:var(--red)}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1180px;margin:0 auto;padding:64px 24px 56px;display:grid;
+        grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.18em;color:var(--red);font-weight:700;
+           border-left:4px solid var(--red);padding-left:10px;margin:0 0 20px}
+  h1{margin:0;font-family:var(--serif);font-weight:900;line-height:1.05}
+  h1 .big{display:block;font-size:clamp(62px,10vw,116px);letter-spacing:.14em}
+  h1 .second{display:block;font-size:clamp(30px,4.8vw,52px);letter-spacing:.22em;margin-top:10px}
+  .en{font-family:var(--sans);font-size:12px;letter-spacing:.36em;color:var(--grey);margin:18px 0 0}
+  .lead{font-family:var(--serif);font-size:clamp(15px,1.7vw,18px);line-height:2;margin:26px 0 0;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 0}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;text-decoration:none;font-weight:700;
+       font-size:15px;letter-spacing:.06em;border:2.5px solid var(--ink);background:#fff;color:var(--ink);
+       box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(4px,4px);box-shadow:none}
+  .btn.primary{background:var(--red);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:#cf4635}
+  .hint{font-size:12.5px;color:var(--grey);margin:16px 0 0;letter-spacing:.04em}
+  .stats{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;
+         font-size:12.5px;letter-spacing:.08em;color:var(--ink2)}
+  .stats li{display:flex;align-items:center;gap:7px}
+  .stats li::before{content:"";width:6px;height:6px;background:var(--red);display:inline-block}
+  .hero-shot{margin:0;justify-self:center;transform:rotate(-1.2deg)}
+  .hero-shot img{width:min(360px,78vw);border:3px solid var(--ink);border-radius:14px;
+                 box-shadow:10px 10px 0 rgba(27,25,22,.85)}
+
+  /* ---------- sections ---------- */
+  section.block{max-width:1180px;margin:0 auto;padding:64px 24px;border-top:2px solid rgba(27,25,22,.16)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 8px}
+  .sec-num{font-family:var(--serif);font-size:15px;color:var(--red);font-weight:700;letter-spacing:.1em}
+  h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);margin:0;letter-spacing:.06em}
+  .sec-sub{color:var(--grey);font-size:14px;margin:4px 0 30px;letter-spacing:.04em}
+  p{margin:0 0 14px}
+  .prose{max-width:44em;font-family:var(--serif);font-size:16px;line-height:2}
+
+  /* mechanism cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:#fff;border:2px solid var(--ink);padding:18px 18px 16px;box-shadow:4px 4px 0 rgba(27,25,22,.85)}
+  .card h3{margin:0 0 2px;font-family:var(--serif);font-size:20px;letter-spacing:.06em}
+  .card .en2{font-size:10px;letter-spacing:.24em;color:var(--grey);margin-bottom:10px}
+  .card p{font-size:13.5px;line-height:1.8;color:var(--ink2);margin:0}
+  .note{margin-top:18px;font-size:14px;color:var(--ink2);border-left:4px solid var(--gold);padding:4px 0 4px 14px}
+
+  /* endings */
+  .ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .end{border:2px solid var(--ink);background:#fff;padding:16px 18px;box-shadow:3px 3px 0 rgba(27,25,22,.75);
+       border-left-width:8px}
+  .end b{font-family:var(--serif);font-size:19px;letter-spacing:.05em}
+  .end i{font-style:normal;font-size:10.5px;letter-spacing:.22em;color:var(--grey);margin-left:6px}
+  .end p{font-size:13.5px;color:var(--ink2);margin:8px 0 0;line-height:1.75}
+  .end.e1{border-left-color:#547486}.end.e2{border-left-color:#745486}
+  .end.e3{border-left-color:#9e7c22;background:#fefbf1}.end.e4{border-left-color:#262424}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.14em;background:var(--red);color:#fff;padding:1px 7px;margin-left:8px;vertical-align:2px}
+
+  /* preview */
+  .preview{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+  .preview img{width:min(420px,100%);border:2px solid var(--ink);box-shadow:6px 6px 0 rgba(27,25,22,.8)}
+  .preview .how{flex:1 1 300px;min-width:260px}
+  .preview ul{margin:0;padding-left:1.3em;font-size:14px;line-height:2}
+  .preview li{margin-bottom:4px}
+
+  /* tech list */
+  .tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 30px}
+  .tech div{font-size:13.5px;line-height:1.85;border-left:3px solid var(--indigo);padding-left:12px}
+  .tech strong{display:block;font-size:13px;letter-spacing:.06em}
+
+  /* team */
+  .team{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:2px solid var(--ink)}
+  .team th,.team td{padding:10px 14px;border-bottom:1px solid rgba(27,25,22,.14);text-align:left}
+  .team th{background:var(--ink);color:var(--paper);font-weight:700;letter-spacing:.1em;font-size:12.5px}
+  .team tr:last-child td{border-bottom:0}
+
+  /* files */
+  .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .file{display:block;text-decoration:none;border:2px solid var(--ink);background:#fff;padding:14px 16px;
+        box-shadow:3px 3px 0 rgba(27,25,22,.75);transition:transform .12s,box-shadow .12s}
+  .file:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  .file b{display:block;font-size:15px;letter-spacing:.04em}
+  .file span{font-size:12px;color:var(--grey)}
+
+  footer{border-top:2px solid var(--ink);margin-top:20px;padding:34px 24px 50px;text-align:center;
+         font-size:12.5px;color:var(--grey);letter-spacing:.04em}
+  footer .big{font-family:var(--serif);font-size:17px;color:var(--ink);letter-spacing:.14em;margin-bottom:8px}
+  .ai-note{display:inline-block;margin:14px auto 0;background:var(--red);color:#fff;padding:3px 12px;
+           font-size:11px;letter-spacing:.16em;font-weight:700}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:34px}
+    .hero-shot{order:-1;transform:rotate(-1deg)}
+    .hero-shot img{width:min(300px,72vw)}
+    .links a:not(.go){display:none}
+    .tech{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">凿光 · 第九次显影</a>
+    <nav class="links">
+      <a href="#about">作品</a>
+      <a href="#how">怎么玩</a>
+      <a href="#endings">结局</a>
+      <a href="#team">团队</a>
+      <a href="#files">材料</a>
+      <a class="go" href="demo/index.html">进入作品 →</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">第六届粤港澳大湾区大学生艺术节 · 数智创新类</p>
+      <h1>
+        <span class="big">凿光</span>
+        <span class="second">第九次显影</span>
+      </h1>
+      <p class="en">CHISELED LIGHT · THE NINTH IMPRESSION</p>
+      <p class="lead">陈家祠的屋脊本该有九段浮雕。第九段在半个世纪前被凿掉了，只留下一个一指深的凹槽。
+        你有一个夜晚，把它重新显影一次——但手电的光只够照亮一小块地方。</p>
+      <div class="cta">
+        <a class="btn primary" href="demo/index.html">▶ 进入作品</a>
+        <a class="btn" href="files/video.mp4">看展示视频（3:51）</a>
+      </div>
+      <p class="hint">建议手机竖屏或桌面窄窗 · 第一次点击后才会出声 · 右上角 ♪ 可开关声音</p>
+      <ul class="stats">
+        <li>14 个节点</li><li>3 条路线</li><li>4 个结局</li>
+        <li>约 19 分钟</li><li>37 段语音</li><li>96 秒配乐</li>
+      </ul>
+    </div>
+    <figure class="hero-shot">
+      <img src="media/hero.png" alt="《凿光·第九次显影》界面：屋脊场景，对白十二行，底部十格光量尺">
+    </figure>
+  </section>
+
+  <section class="block" id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2>一座少了一段的屋脊</h2></div>
+    <p class="sec-sub">作品简介</p>
+    <div class="prose">
+      <p>《凿光·第九次显影》是一部发生在广州陈家祠的<b>分支互动叙事</b>作品。它不是给文物加特效，
+        而是把浮雕里本来就存在的「光路」翻译给今天的人看：凿去处凹下，光掠过时阴影把刻线写成字。</p>
+      <p>这一部要问的是下一步——如果光只够读一小块地方，<b>谁来选那一块？</b></p>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="sec-head"><span class="sec-num">02</span><h2>它怎么玩</h2></div>
+    <p class="sec-sub">只有一个数字：光</p>
+    <div class="cards">
+      <div class="card">
+        <h3>光 <small style="font-weight:400;font-size:12px">LUMEN</small></h3>
+        <div class="en2">0—100 · 初始 62</div>
+        <p>每一次「照亮」都要扣。这不是体力，是观看的代价：你只能看有限的东西。</p>
+      </div>
+      <div class="card">
+        <h3>纹 <small style="font-weight:400;font-size:12px">FORM</small></h3>
+        <div class="en2">−100 — +100</div>
+        <p>你对待「形」的态度：想保全原样，还是愿意让它流动、剥落、被改写。</p>
+      </div>
+      <div class="card">
+        <h3>声 <small style="font-weight:400;font-size:12px">VOICE</small></h3>
+        <div class="en2">0—100 · 初始 12</div>
+        <p>你听懂了九叔多少话。达到 55，第九刀才会多出一个选项。</p>
+      </div>
+      <div class="card">
+        <h3>凿痕 <small style="font-weight:400;font-size:12px">TRACE</small></h3>
+        <div class="en2">你今晚做过的每个动作</div>
+        <p>被记成标签，作为提示词输入，实时生成属于你的「回声」。</p>
+      </div>
+    </div>
+    <p class="note">一笔账：把所有最贵的选项看一遍要 77 点光，而初始只有 62——一个什么都想看的观众，必然熄灯。</p>
+  </section>
+
+  <section class="block" id="endings">
+    <div class="sec-head"><span class="sec-num">03</span><h2>四个结局</h2></div>
+    <p class="sec-sub">四种伦理，都成立，也都有代价</p>
+    <div class="ends">
+      <div class="end e1"><b>E1 守形者</b><i>THE KEEPER</i>
+        <p>补全了一段没有影子的浮雕。它是对的，它只是不亮了。</p></div>
+      <div class="end e2"><b>E2 放光者</b><i>THE RELEASER</i>
+        <p>让残光一夜升到广州塔。塔亮了一下，零点三秒。</p></div>
+      <div class="end e3"><b>E3 第九段</b><i>THE NINTH</i><span class="tag">隐藏</span>
+        <p>你什么也没凿。月亮把你的影子压进凹槽——需「声 ≥ 55」才出现。</p></div>
+      <div class="end e4"><b>E4 熄灯的人</b><i>LIGHTS OUT</i>
+        <p>光归零，全黑。第九段被念了一遍，念完就没人记得了。</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><span class="sec-num">04</span><h2>先看一眼</h2></div>
+    <p class="sec-sub">六屏预览</p>
+    <div class="preview">
+      <img src="media/six.png" alt="六屏预览：序、屋脊对白、裂缝显字、九叔数字人、第九刀、隐藏结局">
+      <div class="how">
+        <p style="font-size:14px;color:var(--ink2)">操作只有三件事：</p>
+        <ul>
+          <li><b>点击屏幕</b>推进文字（打字中点击 = 立刻显示全文）</li>
+          <li><b>点击分格</b>做选择；键盘 <code>1</code> <code>2</code> <code>3</code> 也可，<code>空格</code> 推进</li>
+          <li><b>看底部十格光量尺</b>——它是唯一可见的数值</li>
+        </ul>
+        <p class="hint">想拿隐藏结局 E3：一路多选「听」「问」，让「声」到 55，第九刀选「放下凿子」。</p>
+        <p style="margin-top:22px"><a class="btn" href="demo/index.html">▶ 现在就玩</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tech">
+    <div class="sec-head"><span class="sec-num">05</span><h2>作品背后</h2></div>
+    <p class="sec-sub">零框架 · 零构建 · 断网可玩 · 约 5 MB</p>
+    <div class="tech">
+      <div><strong>交互</strong>原生 JavaScript + CSS + SVG。下载后双击 index.html 即可运行。</div>
+      <div><strong>场景底图</strong>前作《凿光》的 8 张成片经「提亮—平涂—网点」程序化处理（Pillow + NumPy），非生成式模型。</div>
+      <div><strong>N00 扉页</strong>纯代码绘制：网点天光、朱红朝日、墨色屋脊。</div>
+      <div><strong>37 段角色语音</strong>edge-tts 神经语音（九叔 / 阿光 / 旁白）—— 本作唯一由生成式模型产出的部分。</div>
+      <div><strong>96 秒配乐</strong>D 羽调式，程序化合成；有人说话时自动压低，说完恢复。</div>
+      <div><strong>九叔数字人</strong>约 300 块瓦片拼成的 SVG 剪影，只有一只眼；口型由语音的真实音量包络驱动。</div>
+      <div><strong>AI 生成点 P1—P4</strong>调用位已实现；演示走本地回落文本，页面上明标「演示回落文本」。</div>
+      <div><strong>合规</strong>网页右上角常驻「AI生成」印标，结局页与生成页都不遮挡；另有隐式元数据与过程档案。</div>
+    </div>
+  </section>
+
+  <section class="block" id="team">
+    <div class="sec-head"><span class="sec-num">06</span><h2>团队</h2></div>
+    <p class="sec-sub">广东培正学院 · 外院创设 · 三个专业，六个人，责任等量</p>
+    <table class="team">
+      <thead><tr><th>成员</th><th>年级 / 专业</th><th>主要贡献</th></tr></thead>
+      <tbody>
+        <tr><td>王梓欣</td><td>25 商务英语</td><td>叙事统筹</td></tr>
+        <tr><td>黄萍萍</td><td>25 商务英语</td><td>文本与传播</td></tr>
+        <tr><td>蔡梓桓</td><td>25 英语</td><td>交互与前端</td></tr>
+        <tr><td>黎雅文</td><td>25 英语</td><td>视觉与标识</td></tr>
+        <tr><td>张一凡</td><td>25 英语</td><td>声音与考据</td></tr>
+        <tr><td>黄海龙</td><td>25 计算机科学与技术</td><td>技术架构与生成层</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="files">
+    <div class="sec-head"><span class="sec-num">07</span><h2>作品材料</h2></div>
+    <p class="sec-sub">全部可在线查看或下载</p>
+    <div class="files">
+      <a class="file" href="files/zuopin-jieshao.pdf"><b>作品介绍</b><span>PDF · 开发平台 / 工具 / 创作流程 / 协作过程</span></a>
+      <a class="file" href="files/juben.pdf"><b>互动叙事脚本</b><span>PDF · 36 页 · 14 节点全文 / 四结局 / 提示词</span></a>
+      <a class="file" href="files/video.mp4"><b>展示视频</b><span>MP4 · 3 分 51 秒 · 1920×1080</span></a>
+      <a class="file" href="files/fenzhi.png"><b>分支结构图</b><span>PNG · 14 节点 / 3 条路线 / 4 个结局</span></a>
+      <a class="file" href="demo/index.html"><b>在线 demo</b><span>H5 · 直接在浏览器里玩</span></a>
+      <a class="file" href="https://github.com/long6918/chiseled-light"><b>GitHub 仓库</b><span>源码 / 过程档案 / 迭代记录</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="big">凿光 · 第九次显影</div>
+  第六届粤港澳大湾区大学生艺术节 · 数智创新类 ·（五）多模态与生成叙事 —（2）互动叙事作品<br>
+  广东培正学院 · 外院创设 · 2026
+  <br><span class="ai-note">本作品含 AI 生成内容 · AI-GENERATED</span>
+</footer>
+
+</body>
+</html>

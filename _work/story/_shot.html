@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><title>shot</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0a0d;overflow:hidden}
+  .wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  iframe{width:430px;height:932px;border:0;border-radius:24px;background:#08080a;
+    box-shadow:0 34px 90px -24px #000,0 0 0 1px #ffffff1f}
+</style></head>
+<body>
+<div class="wrap"><iframe id="f" src="index.html?fast=1"></iframe></div>
+<script>
+  var m = /[?&]src=([^&]+)/.exec(location.search);
+  if (m) document.getElementById('f').src = decodeURIComponent(m[1]);
+</script>
+</body></html>

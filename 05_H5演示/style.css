@@ -1,0 +1,360 @@
+﻿/* 《凿光·第九次显影》H5 —— 漫画分格版 */
+:root{
+  --paper:#f6efe0;
+  --paper2:#efe4cd;
+  --ink:#1b1916;
+  --ink2:#3d3a34;
+  --red:#be3a2b;
+  --indigo:#24405b;
+  --gold:#c09a2e;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  background:#e8ddc8;
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow:hidden;
+}
+
+/* ---------------- 外框 ---------------- */
+.frame{
+  position:fixed;inset:0;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:radial-gradient(circle at 50% 0%,#efe6d2,#e2d5bd 70%);
+}
+.stage{
+  position:relative;display:flex;flex-direction:column;
+  width:100%;height:100%;overflow:hidden;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(27,25,22,.055) 1px,transparent 1px);
+  background-size:5px 5px;
+  isolation:isolate;
+}
+@media (min-width:780px) and (min-height:640px){
+  .stage{
+    width:430px;height:min(880px,calc(100vh - 92px));
+    border:3px solid var(--ink);border-radius:2px;
+    box-shadow:10px 10px 0 rgba(27,25,22,.85),0 30px 70px -30px rgba(0,0,0,.4);
+    background-size:4px 4px;
+  }
+}
+.stage-note{display:none;font-size:11px;line-height:1.7;color:#6b6152;text-align:center;letter-spacing:.04em}
+.stage-note .note-dim{display:block;color:#8b8172}
+@media (min-width:780px) and (min-height:640px){ .stage-note{display:block} }
+
+/* ---------------- 画面分格 ---------------- */
+.panel{flex:0 0 auto;height:38.5%;padding:11px 11px 0;position:relative;transition:height .45s cubic-bezier(.3,.8,.2,1)}
+.stage.choosing .panel{height:29%}
+.panel-in{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  border:2.5px solid var(--ink);background:var(--paper2);
+  box-shadow:4px 4px 0 rgba(27,25,22,.9);
+  transform:rotate(-.5deg);
+}
+.bg{
+  position:absolute;inset:-2%;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity .55s ease;
+  filter:saturate(.95) contrast(1.02);
+}
+.bg.on{opacity:1}
+.bg.drift{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.0)}to{transform:scale(1.06)}}
+.bg.dark{filter:saturate(.35) brightness(.72) contrast(1.05)}
+.bg.moon{filter:saturate(.5) brightness(.95) hue-rotate(-6deg)}
+.split-l{clip-path:inset(0 50% 0 0)}
+.split-r{clip-path:inset(0 0 0 50%)}
+
+.panel-tex{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(27,25,22,.30) .9px,transparent 1px);
+  background-size:3px 3px;
+  mix-blend-mode:multiply;opacity:.42;
+}
+/* ---------------- 九叔：瓦片拼成的剪影 ---------------- */
+.shade{
+  position:absolute;inset:0;z-index:2;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:1.5%;
+  opacity:0;transition:opacity 1.2s ease;pointer-events:none;
+}
+.shade.on{opacity:1}
+.shade-svg{height:76%;width:auto;max-width:86%;overflow:visible}
+.shade .frag{
+  animation-name:fragfloat;animation-iteration-count:infinite;
+  animation-timing-function:ease-in-out;animation-direction:alternate;
+}
+@keyframes fragfloat{
+  from{translate:0 0}
+  to{translate:.9px -1.4px}
+}
+.shade .mouth{
+  transform-box:fill-box;transform-origin:50% 50%;
+  transform:scaleY(.18);
+  transition:transform .07s linear;
+}
+.panel-num{
+  position:absolute;left:0;bottom:0;
+  background:var(--ink);color:var(--paper);
+  font:700 10px/1 "Noto Sans SC",sans-serif;letter-spacing:.16em;
+  padding:5px 9px 4px;
+}
+/* 赛事要求：图像类显式标识字高 ≥ 画面最短边 2.8%（面板短边约 392px → 11px 起） */
+.aibadge{
+  position:absolute;right:13px;top:13px;z-index:20;
+  display:flex;flex-direction:column;align-items:center;line-height:1;
+  background:var(--red);color:#fff;
+  border:2px solid #fff;outline:2px solid var(--red);
+  padding:4px 6px 3px;transform:rotate(1.4deg);
+  box-shadow:2px 2px 0 rgba(27,25,22,.55);
+}
+.aibadge b{font-size:15px;font-weight:800;letter-spacing:.06em}
+.aibadge i{font-style:normal;font-size:6px;letter-spacing:.1em;margin-top:3px;opacity:.9}
+
+/* ---------------- 页眉 ---------------- */
+.hud{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:9px 16px 3px;
+}
+.clock{
+  font:600 11px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.14em;color:var(--ink2);
+  border-bottom:1.5px solid var(--ink);padding-bottom:2px;
+}
+.hud-r{display:flex;align-items:center;gap:10px}
+.mute{
+  width:26px;height:24px;padding:0;cursor:pointer;
+  border:2px solid var(--ink);background:#fff;color:var(--ink);
+  font:700 12px/1 "Noto Sans SC",sans-serif;
+  box-shadow:2px 2px 0 rgba(27,25,22,.85);
+  transition:transform .1s,background .2s;
+}
+.mute:active{transform:translate(2px,2px);box-shadow:none}
+.mute.off{background:var(--ink);color:var(--paper)}
+.marks{display:flex;gap:2px;align-items:flex-end;height:12px}
+.marks i{display:block;width:2px;height:9px;background:var(--red);animation:tick .3s ease}
+.marks i:nth-child(3n){height:5px}
+@keyframes tick{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+
+/* ---------------- 剧本 ---------------- */
+.deck{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:2px 16px 0}
+.script{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:4px 0 6px;
+  mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 100%);
+}
+.script::-webkit-scrollbar{display:none}
+.script > *:first-child{margin-top:auto}
+
+.cap{
+  position:relative;margin:0 0 10px;padding:9px 11px;
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:3px 3px 0 rgba(27,25,22,.88);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:14.5px;line-height:1.85;color:var(--ink);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .32s ease,transform .32s cubic-bezier(.2,.7,.3,1);
+}
+.cap.in{opacity:1;transform:none}
+
+.bubble{
+  position:relative;width:fit-content;max-width:100%;
+  margin:0 0 15px;padding:8px 12px 9px;
+  background:#fff;border:2px solid var(--ink);border-radius:11px;
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:14.5px;line-height:1.72;color:var(--ink);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .32s ease,transform .32s cubic-bezier(.2,.7,.3,1);
+}
+.bubble.in{opacity:1;transform:none}
+.bubble::after{
+  content:"";position:absolute;left:16px;bottom:-9px;
+  width:12px;height:12px;background:#fff;
+  border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  transform:rotate(45deg) translate(-2px,-2px);
+}
+.bubble .who{font-weight:700;font-size:12px;letter-spacing:.06em;margin-right:.45em}
+.bubble.guang .who{color:var(--indigo)}
+.bubble.jiu .who{color:var(--red)}
+.bubble.you .who{color:#7a7162}
+
+.cursor{display:inline-block;width:.46em;height:1em;vertical-align:-.12em;
+  background:var(--ink);animation:blink .9s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------------- 选项 ---------------- */
+.choices{
+  flex:0 0 auto;display:flex;flex-direction:column;gap:7px;
+  padding:4px 0 8px;
+  opacity:0;pointer-events:none;transform:translateY(6px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.choices.on{opacity:1;pointer-events:auto;transform:none}
+.choices:empty{display:none}
+.choice{
+  display:flex;align-items:stretch;padding:0;width:100%;
+  border:2px solid var(--ink);background:#fff;
+  box-shadow:3px 3px 0 rgba(27,25,22,.88);
+  text-align:left;cursor:pointer;color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:14px;line-height:1.45;
+  transition:transform .12s ease,box-shadow .12s ease,background .2s;
+}
+.choice:active{transform:translate(3px,3px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.choice:hover,.choice:focus-visible{background:#fffaf0;outline:none}
+.choice .key{
+  flex:0 0 auto;width:30px;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:var(--paper);
+  font:800 14px/1 "Noto Sans SC",sans-serif;
+}
+.choice .bodyBox{flex:1 1 auto;padding:8px 10px}
+.choice .cost{
+  display:block;margin-top:4px;
+  font:700 10px/1.3 "Noto Sans SC",sans-serif;letter-spacing:.05em;color:#8a7d66;
+}
+.choice.locked{opacity:.55;box-shadow:none;background:#efe7d6;cursor:not-allowed}
+.choice.locked .key{background:#9a9080}
+.choice.locked .cost{color:var(--red)}
+.choice.locked:active{transform:none}
+
+/* ---------------- 光量 ---------------- */
+.meter{
+  flex:0 0 auto;display:flex;align-items:center;gap:9px;
+  padding:7px 16px calc(11px + env(safe-area-inset-bottom));
+  border-top:2px solid var(--ink);background:var(--paper);
+}
+.meter-cap{font-family:"Noto Serif SC",serif;font-size:11px;letter-spacing:.1em;color:var(--ink2)}
+.meter-bar{flex:1 1 auto;display:flex;gap:3px;height:12px}
+.meter-bar i{flex:1 1 auto;border:1.5px solid var(--ink);background:transparent;transition:background .35s ease}
+.meter-bar i.on{background:var(--red)}
+.meter-bar.low i.on{background:var(--gold)}
+.meter-num{
+  min-width:2.1em;text-align:right;
+  font:800 13px/1 "Noto Sans SC",sans-serif;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.meter-bar.low i.on{animation:flick 1.1s steps(2) infinite}
+@keyframes flick{50%{opacity:.35}}
+
+/* ---------------- 生成层 ---------------- */
+.gen{
+  position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;
+  background:rgba(246,239,224,.94);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.gen.on{opacity:1;pointer-events:auto}
+.gen-inner{
+  width:80%;max-width:340px;text-align:center;
+  border:2.5px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink);
+  padding:20px 18px 16px;
+}
+.gen-label{font:700 10px/1 "Noto Sans SC",sans-serif;letter-spacing:.28em;color:var(--red);margin-bottom:14px}
+.gen-label .dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.gen-label .dots i{width:4px;height:4px;background:var(--red);animation:blink 1s infinite}
+.gen-label .dots i:nth-child(2){animation-delay:.18s}
+.gen-label .dots i:nth-child(3){animation-delay:.36s}
+.gen-text{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:14.5px;line-height:1.9;color:var(--ink);min-height:4.2em;
+}
+.gen-foot{margin-top:12px;font:400 9px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.1em;color:#9a9080}
+
+/* ---------------- 裂缝显字 ---------------- */
+.crack{
+  position:absolute;inset:0;z-index:8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:12% 14%;
+  opacity:0;transition:opacity .5s ease;pointer-events:none;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(27,25,22,.055) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+.crack.on{opacity:1}
+.crack .line{
+  writing-mode:vertical-rl;text-orientation:upright;
+  max-height:62vh;margin:0 auto;
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:15px;line-height:2.05;color:var(--ink);letter-spacing:.14em;
+  border-left:2px solid var(--red);border-right:2px solid var(--red);
+  padding:10px 7px;
+}
+.crack .crack-cap{
+  margin-bottom:20px;font:700 9.5px/1 "Noto Sans SC",sans-serif;
+  letter-spacing:.24em;color:#8a7d66;text-transform:none;
+}
+.crack .tag{margin-top:16px;font:700 9px/1 "Noto Sans SC",sans-serif;letter-spacing:.16em;color:var(--red)}
+
+/* ---------------- 落幕 ---------------- */
+.curtain{
+  position:absolute;inset:0;z-index:10;background:var(--ink);
+  opacity:0;pointer-events:none;transition:opacity .5s ease;
+}
+.curtain.on{opacity:1}
+
+/* ---------------- 结局 ---------------- */
+.ending{
+  position:absolute;inset:0;z-index:11;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(27,25,22,.05) 1px,transparent 1px);
+  background-size:5px 5px;
+  padding:58px 18px 34px;
+  opacity:0;transition:opacity .7s ease;
+}
+.ending.on{opacity:1}
+.end-kicker{
+  display:inline-block;background:var(--red);color:#fff;
+  font:800 10px/1 "Noto Sans SC",sans-serif;letter-spacing:.26em;
+  padding:5px 9px 4px;margin-bottom:12px;transform:rotate(-1.2deg);
+}
+.end-name{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:32px;font-weight:700;letter-spacing:.1em;margin:0 0 3px;color:var(--ink);
+}
+.end-en{
+  font:700 9px/1 "Noto Sans SC",sans-serif;letter-spacing:.3em;color:#8a7d66;
+  margin-bottom:18px;border-bottom:2px solid var(--ink);padding-bottom:10px;
+}
+.end-p{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:14.5px;line-height:1.95;color:var(--ink);margin:0 0 .72em;
+}
+.end-var{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:14px;line-height:1.8;color:var(--indigo);
+  border-left:4px solid var(--indigo);padding:2px 0 2px 11px;margin:1.3em 0;
+}
+.end-last{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:19px;line-height:1.65;font-weight:700;color:var(--ink);
+  margin:1.3em 0 1.1em;padding:12px 13px;
+  border:2.5px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink);
+}
+.echo{border:2px solid var(--ink);background:#fff;padding:12px 13px;box-shadow:3px 3px 0 rgba(27,25,22,.85)}
+.echo-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.echo-h b{font:700 10px/1 "Noto Sans SC",sans-serif;letter-spacing:.2em;color:var(--ink2)}
+.echo-tag{font:700 8.5px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;color:#fff;background:var(--red);padding:3px 5px 2px}
+.echo p{margin:0;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:14px;line-height:1.9;color:var(--ink)}
+.stats{display:flex;gap:8px;margin:18px 0 0}
+.stat{flex:1;border:2px solid var(--ink);background:#fff;padding:7px 8px 6px}
+.stat span{display:block;font:700 8.5px/1 "Noto Sans SC",sans-serif;letter-spacing:.16em;color:#8a7d66;margin-bottom:5px}
+.stat b{font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:700;color:var(--ink)}
+.again{
+  margin-top:20px;width:100%;padding:12px;cursor:pointer;
+  background:var(--ink);color:var(--paper);border:2.5px solid var(--ink);
+  font-family:"Noto Serif SC",serif;font-size:13.5px;letter-spacing:.26em;
+  box-shadow:4px 4px 0 rgba(27,25,22,.35);
+  transition:transform .12s,box-shadow .12s;
+}
+.again:active{transform:translate(4px,4px);box-shadow:none}
+.end-foot{margin-top:14px;font:400 9px/1.8 "Noto Sans SC",sans-serif;letter-spacing:.04em;color:#9a9080}
+
+/* ---------------- 偏好 ---------------- */
+@media (prefers-reduced-motion:reduce){
+  .bg.drift{animation:none}
+  .cap,.bubble{transition:opacity .2s}
+}

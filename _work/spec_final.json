@@ -1,0 +1,169 @@
+{
+ "series": "凿光 CHISELED LIGHT",
+ "scenes": [
+  {
+   "id": "s1",
+   "no": 1,
+   "title": "屋脊上的光",
+   "sub": "屋脊灰塑与石湾陶塑，烛火渐变为霓虹",
+   "material": "灰塑 · 石湾陶塑瓦脊",
+   "accent": [
+    255,
+    176,
+    92
+   ],
+   "particles": 1100,
+   "out": "_work/gen/s1c.jpg",
+   "prompt": "a colourful glazed ceramic relief panel of a dragon and two Chinese opera figures, turquoise amber and gold glaze, mounted on a temple wall, dark background, warm golden light from the left and magenta rim light, macro photograph, ultra detailed",
+   "pstrength": 1.2,
+   "seed": 800,
+   "zoom": 1.02,
+   "cy": 0.5,
+   "sat": 1.16,
+   "contrast": 0.2,
+   "exposure": 0.95
+  },
+  {
+   "id": "s2",
+   "no": 2,
+   "title": "刻线里的光尘",
+   "sub": "祠堂墙面砖雕花鸟，刻线渗出数字光粒子",
+   "material": "青砖 · 挂线砖雕",
+   "accent": [
+    110,
+    226,
+    255
+   ],
+   "particles": 2200,
+   "out": "_work/gen/s2.jpg",
+   "prompt": "a Chinese grey brick relief carving of a peacock and plum blossom on an ancestral hall wall, deep chiselled lines, aged blue grey brick, single raking side light, dark background, macro photograph, ultra detailed",
+   "pstrength": 2.3,
+   "zoom": 1.05,
+   "seed": 379,
+   "sat": 1.04,
+   "contrast": 0.17
+  },
+  {
+   "id": "s3",
+   "no": 3,
+   "title": "木纹电路",
+   "sub": "梁柱金漆木雕人物故事，木纹隐现电路",
+   "material": "金漆木雕 · 黑漆贴金",
+   "accent": [
+    255,
+    196,
+    107
+   ],
+   "particles": 1000,
+   "out": "_work/gen/s3b.jpg",
+   "prompt": "a gilt relief carving panel of a Cantonese opera warrior in armour, gold leaf on black lacquer, deep shadows, warm amber side light, dark background, macro photograph, ultra detailed",
+   "pstrength": 1.1,
+   "sat": 1.12,
+   "contrast": 0.22,
+   "seed": 1100,
+   "zoom": 1.06,
+   "cy": 0.46
+  },
+  {
+   "id": "s4",
+   "no": 4,
+   "title": "石狮的裂缝",
+   "sub": "守门石狮子，石面裂纹透出赛博蓝光",
+   "material": "花岗岩 · 石雕",
+   "accent": [
+    63,
+    169,
+    255
+   ],
+   "particles": 1300,
+   "out": "_work/gen/s4b.jpg",
+   "prompt": "a weathered granite Chinese guardian lion statue sitting on a stone pedestal in front of a temple gate, moss and chisel marks, moonlight and cold blue rim light, dark background, ultra detailed stone texture, cinematic photograph",
+   "pstrength": 1.2,
+   "zoom": 1.12,
+   "cy": 0.46,
+   "sat": 0.86,
+   "contrast": 0.22,
+   "seed": 700
+  },
+  {
+   "id": "s5",
+   "no": 5,
+   "title": "鳌鱼与宝珠",
+   "sub": "屋脊彩色灰塑，色相数字化高饱和",
+   "material": "灰塑 · 矿物颜料",
+   "accent": [
+    176,
+    124,
+    255
+   ],
+   "particles": 900,
+   "out": "_work/gen/s5.jpg",
+   "prompt": "two colourful ceramic dragon fish flanking a golden flaming pearl, Cantonese roof ridge sculpture, mineral pigments of vermilion indigo jade green and gold, cracked lime plaster, deep shadow, ultra detailed, cinematic",
+   "pstrength": 1.1,
+   "sat": 1.3,
+   "zoom": 1.1,
+   "seed": 472,
+   "contrast": 0.17,
+   "exposure": 0.84
+  },
+  {
+   "id": "s6",
+   "no": 6,
+   "title": "门里的天际线",
+   "sub": "岭南石门楼门框浮雕，门后透出未来广州",
+   "material": "花岗岩 · 门楼石雕",
+   "accent": [
+    43,
+    224,
+    200
+   ],
+   "particles": 700,
+   "out": "_work/gen/s6.jpg",
+   "prompt": "a carved granite Chinese gate frame with relief of bats and peonies, dark alley foreground, glowing futuristic city skyline and a tall television tower visible through the doorway, teal and magenta light, mist, ultra detailed, cinematic",
+   "pstrength": 0.85,
+   "sat": 1.04,
+   "contrast": 0.2,
+   "seed": 503,
+   "zoom": 1.0
+  },
+  {
+   "id": "s7",
+   "no": 7,
+   "title": "CBD 下的长卷",
+   "sub": "浮雕长卷墙，镜头拉远露出城市",
+   "material": "红砂岩 · 浮雕长卷",
+   "accent": [
+    255,
+    168,
+    84
+   ],
+   "particles": 800,
+   "out": "_work/gen/s7b.jpg",
+   "prompt": "a long grey stone relief frieze carved with a river landscape and dragon boats, mounted on a low wall along a city street at night, wet pavement with neon reflections, tall glass skyscrapers above, a few pedestrians, wide shot, cinematic",
+   "pstrength": 0.8,
+   "contrast": 0.2,
+   "seed": 700,
+   "zoom": 1.04,
+   "sat": 0.98
+  },
+  {
+   "id": "s8",
+   "no": 8,
+   "title": "剥落，升向广州塔",
+   "sub": "浮雕纹样剥落，化为光粒子飘向广州塔",
+   "material": "灰塑纹样 · 光粒子",
+   "accent": [
+    234,
+    247,
+    255
+   ],
+   "particles": 1900,
+   "out": "_work/gen/s8b.jpg",
+   "prompt": "a tall slender twisted lattice television tower glowing magenta and cyan in the far distance at night, thousands of glowing particles rising toward it from a half dissolved carved stone wall in the foreground, mist, cinematic, long exposure",
+   "pstrength": 1.8,
+   "contrast": 0.2,
+   "seed": 934,
+   "zoom": 1.0
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#f6efe0">
+<title>凿光·第九次显影 — 互动叙事</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="frame">
+  <main id="stage" class="stage" aria-live="polite">
+
+    <!-- 画面分格 -->
+    <div class="panel">
+      <div class="panel-in">
+        <div id="bgA" class="bg"></div>
+        <div id="bgB" class="bg split-l"></div>
+        <div id="bgC" class="bg split-r"></div>
+        <div class="panel-tex"></div>
+        <div id="shade" class="shade" aria-hidden="true"></div>
+        <div class="panel-num" id="panelNum"></div>
+      </div>
+    </div>
+
+    <!-- 显式标识：常驻最上层，任何覆盖层都盖不住 -->
+    <div class="aibadge" title="本作品含 AI 生成内容">
+      <b>AI生成</b><i>AI-GENERATED</i>
+    </div>
+
+    <!-- 页眉 -->
+    <div class="hud">
+      <div class="clock" id="clock"></div>
+      <div class="hud-r">
+        <div class="marks" id="marks" aria-hidden="true"></div>
+        <button id="mute" class="mute" aria-label="声音开关" title="声音开关">♪</button>
+      </div>
+    </div>
+
+    <!-- 剧本 + 选项 -->
+    <div class="deck">
+      <section id="script" class="script"></section>
+      <section id="choices" class="choices" aria-label="选择"></section>
+    </div>
+
+    <!-- 光量 -->
+    <div class="meter">
+      <span class="meter-cap">光</span>
+      <div class="meter-bar" id="meterBar">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <span class="meter-num" id="meterVal">62</span>
+    </div>
+
+    <!-- 生成层 -->
+    <div id="gen" class="gen" aria-hidden="true">
+      <div class="gen-inner">
+        <div class="gen-label">AI 生成中<span class="dots"><i></i><i></i><i></i></span></div>
+        <div id="genText" class="gen-text"></div>
+        <div class="gen-foot">模型输出 · 演示模式回落至本地文本</div>
+      </div>
+    </div>
+
+    <!-- 落幕 -->
+    <div id="curtain" class="curtain"></div>
+
+  </main>
+
+  <div class="stage-note">
+    <span>第六届粤港澳大湾区大学生艺术节 · 数智创新类 ·（五）多模态与生成叙事 —（2）互动叙事作品</span>
+    <span class="note-dim">《凿光·第九次显影》H5 演示 · 竖屏 / 桌面自适应 · 键盘 1–3 选择、空格推进</span>
+  </div>
+</div>
+
+<audio id="bgm" src="audio/bgm.mp3" loop preload="auto"></audio>
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

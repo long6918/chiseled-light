@@ -1,0 +1,52 @@
+﻿作品,环节,编号,类型,工具 / 算法,输入或提示词摘要,输出文件,参数,时长 / 体积,生成时间,人工介入
+《凿光·第九次显影》互动叙事,场景底图,IMG-01,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/01_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/01.jpg,gamma 0.66 / lo 0.34 / sat 0.92 / levels 5 / dot 0.38 / ink 0.78,308 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-02,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/02_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/02.jpg,gamma 0.66 / lo 0.20 / sat 0.95 / levels 5 / dot 0.38 / ink 0.78,304 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-03,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/03_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/03.jpg,gamma 0.66 / lo 0.34 / sat 0.92 / levels 5 / dot 0.38 / ink 0.78,299 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-04,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/04_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/04.jpg,gamma 0.66 / lo 0.34 / sat 0.92 / levels 5 / dot 0.38 / ink 0.78,289 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-05,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/05_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/05.jpg,gamma 0.66 / lo 0.20 / sat 0.95 / levels 5 / dot 0.38 / ink 0.78,274 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-06,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/06_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/06.jpg,gamma 0.66 / lo 0.20 / sat 0.95 / levels 5 / dot 0.38 / ink 0.78,265 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-07,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/07_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/07.jpg,gamma 0.66 / lo 0.27 / sat 0.93 / levels 5 / dot 0.38 / ink 0.78,279 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,场景底图,IMG-08,图像处理（非生成式）,Python/Pillow：提亮→软量化→Sobel 描线→网点→暖纸混合,源图 01_作品/无字版/08_*.jpg（本团队 AI 生成并二次加工的成片）,05_H5演示/img_c/08.jpg,gamma 0.66 / lo 0.20 / sat 0.95 / levels 5 / dot 0.38 / ink 0.78,251 KB,2026-11-03,人工定参数并逐张调色
+《凿光·第九次显影》互动叙事,扉页,IMG-00,图像绘制（非生成式，代码绘制）,Python/Pillow + NumPy：网点光晕、朱红日轮、墨色屋脊多边形,概念：1962 年冬·陈家祠屋脊；无参考图输入,05_H5演示/img_c/00.jpg,960×760 / 网点 8px / 日轮 r=0.13W,104 KB,2026-11-03,人工设定构图与配色
+《凿光·第九次显影》互动叙事,角色语音,N01:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,……你迟到了三十五年。,audio/N01_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,1.48s / 14 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N02:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,你数一下。,audio/N02_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,1.11s / 10 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N02:d1,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,屋脊。从左往右。,audio/N02_d1.mp3,rate +4% / pitch +3Hz / 80 kbps,1.79s / 17 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N02:d2,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,第九段呢？,audio/N02_d2.mp3,rate +4% / pitch +3Hz / 80 kbps,1.04s / 10 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N02:d3,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,有。第九段是凿掉的。凿掉的东西不占地方，但它占位置。,audio/N02_d3.mp3,rate +4% / pitch +3Hz / 80 kbps,3.92s / 38 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N03:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,这里有个人。不是雕的人。是被雕的人。,audio/N03_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,2.76s / 27 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N04:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,这一段我熟。我是看着它被“看”最多次的那一段。,audio/N04_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,2.75s / 26 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N04:d1,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,你看它的时候，木纹里有东西在走。,audio/N04_d1.mp3,rate +4% / pitch +3Hz / 80 kbps,2.04s / 19 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N05:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,裂缝不是坏。裂缝是接口。,audio/N05_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,2.17s / 21 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N06:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,它们要走了。,audio/N06_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,1.11s / 10 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N06:d1,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,去有火的地方。屋脊上没有火了。城里有。,audio/N06_d1.mp3,rate +4% / pitch +3Hz / 80 kbps,2.94s / 28 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N07A:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,你要把它搬进馆里吗？搬进去的东西不会坏。,audio/N07A_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,2.78s / 27 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N07B:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,塔会替它们记住吗？,audio/N07B_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,1.38s / 13 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N07C:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,你可以不用选。,audio/N07C_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,1.20s / 11 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N08:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunxiNeural,你要给它什么？,audio/N08_d0.mp3,rate +4% / pitch +3Hz / 80 kbps,1.09s / 10 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,我叫陈九。灰塑的九。,audio/N09_d0.mp3,rate -20% / pitch -6Hz / 80 kbps,2.53s / 24 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d1,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,民国三十三年，我在西关被炸了一回。左眼没了。右眼那时候还好。,audio/N09_d1.mp3,rate -20% / pitch -6Hz / 80 kbps,5.57s / 54 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d2,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,六二年修屋脊，我五十一。右眼开始花。,audio/N09_d2.mp3,rate -20% / pitch -6Hz / 80 kbps,3.82s / 37 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d3,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,我就想，等人瞎了，脑子里还能剩几张画？我数过，剩不了几张。,audio/N09_d3.mp3,rate -20% / pitch -6Hz / 80 kbps,5.26s / 51 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d4,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,所以我把它雕在屋脊上。不给人看，给我自己看。,audio/N09_d4.mp3,rate -20% / pitch -6Hz / 80 kbps,4.02s / 39 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d5,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,雕的是我小时候看见的东西。不是龙，不是凤。,audio/N09_d5.mp3,rate -20% / pitch -6Hz / 80 kbps,3.80s / 37 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d6,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,是西关的雨。是雨落在青砖上，砖吸饱了水，颜色变深，像有人拿墨在上面洇了一下。,audio/N09_d6.mp3,rate -20% / pitch -6Hz / 80 kbps,6.48s / 63 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d7,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,是荔枝湾的艇仔粥。是有人在船上喊“粥——”，声音隔着水，糊的。,audio/N09_d7.mp3,rate -20% / pitch -6Hz / 80 kbps,5.16s / 50 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d8,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,是我老婆的手。手上有茧，是削马蹄削的。,audio/N09_d8.mp3,rate -20% / pitch -6Hz / 80 kbps,3.82s / 37 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d9,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,我雕了一年。雕完，我站在底下看，什么也看不见——太高了，太黑了。,audio/N09_d9.mp3,rate -20% / pitch -6Hz / 80 kbps,5.70s / 55 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d10,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,我就知道，我雕的是一个别人替我看着的东西。,audio/N09_d10.mp3,rate -20% / pitch -6Hz / 80 kbps,3.61s / 35 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d11,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,所以它本来就是空的。空的对。,audio/N09_d11.mp3,rate -20% / pitch -6Hz / 80 kbps,2.94s / 28 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,角色语音,N09:d12,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,……你看见我了吗？,audio/N09_d12.mp3,rate -20% / pitch -6Hz / 80 kbps,1.57s / 15 KB,2026-11-03,人工定音色与语速，未改词
+《凿光·第九次显影》互动叙事,序章旁白,N00:n0,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,一九六二年冬，陈家祠修屋脊。,audio/N00_n0.mp3,rate -8% / pitch -1Hz / 80 kbps,2.13s / 20 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,序章旁白,N00:n1,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,第七段到第八段之间，本该有第九段。,audio/N00_n1.mp3,rate -8% / pitch -1Hz / 80 kbps,2.25s / 21 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,序章旁白,N00:n2,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,第九段没有留下照片。,audio/N00_n2.mp3,rate -8% / pitch -1Hz / 80 kbps,1.45s / 14 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,序章旁白,N00:n3,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,只留下一道被削平的凿痕。,audio/N00_n3.mp3,rate -8% / pitch -1Hz / 80 kbps,1.92s / 18 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,序章旁白,N00:n4,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,——以及一个看不见的人。,audio/N00_n4.mp3,rate -8% / pitch -1Hz / 80 kbps,1.48s / 14 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,结局末句,E1:last,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,你把它补全了。补全的东西，不需要被看见。,audio/E1_last.mp3,rate -8% / pitch -1Hz / 80 kbps,2.76s / 27 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,结局末句,E2:last,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,你放走的不是光，是那个还没被看见的人。,audio/E2_last.mp3,rate -8% / pitch -1Hz / 80 kbps,2.46s / 24 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,结局末句,E3:last,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunjianNeural,显影的不是石头。是站在石头前面的人。,audio/E3_last.mp3,rate -20% / pitch -6Hz / 80 kbps,3.59s / 35 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,结局末句,E4:last,语音合成（AI）,edge-tts 7.3.1 / zh-CN-YunyangNeural,黑暗里，第九段被念了一遍。念完就没人记得了。,audio/E4_last.mp3,rate -8% / pitch -1Hz / 80 kbps,3.11s / 30 KB,2026-11-03,人工定音色，未改词
+《凿光·第九次显影》互动叙事,配乐,BGM,程序化作曲（算法生成，非音乐模型）,NumPy 合成 + lameenc 编码；脚本 _work/story/make_music.py,D 羽调式；持续低音 D2/A2/D3、加性合成古琴散音、非谐分音石磬 ×4、白噪雨声、FFT 卷积混响,05_H5演示/audio/bgm.mp3,96s 无缝循环 / 44.1kHz / 96 kbps / 峰值 0.62,96.0s / 1125 KB,2026-11-03,人工定调式、配器与结构
+《凿光·第九次显影》互动叙事,AI 生成点,P1,调用位已实现，演示走回落,多模态大模型（待接）,见脚本 6.2 P1 全文，输入 traces/lumen/form/voice,05_H5演示/app.js 内对应函数,演示模式：本地回落文本，页面上标注「演示回落文本」,—,2026-11-03,提示词人工撰写；未调用真实模型
+《凿光·第九次显影》互动叙事,AI 生成点,P2,调用位已实现，演示走回落,多模态大模型（待接）,见脚本 6.2 P2 全文，40—60 字,05_H5演示/app.js 内对应函数,演示模式：本地回落文本，页面上标注「演示回落文本」,—,2026-11-03,提示词人工撰写；未调用真实模型
+《凿光·第九次显影》互动叙事,AI 生成点,P3,调用位已实现，演示走回落,多模态大模型（待接）+ 地名白名单,见脚本 6.2 P3 全文,05_H5演示/app.js 内对应函数,演示模式：本地回落文本，页面上标注「演示回落文本」,—,2026-11-03,提示词人工撰写；未调用真实模型
+《凿光·第九次显影》互动叙事,AI 生成点,P4,调用位已实现，演示走回落,SDXL / 即梦 img2img + inpaint（待接）,见脚本 6.2 P4 全文，三变体,05_H5演示/app.js 内对应函数,演示模式：本地回落文本，页面上标注「演示回落文本」,—,2026-11-03,提示词人工撰写；未调用真实模型

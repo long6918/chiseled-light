@@ -1,0 +1,12 @@
+[
+ {
+  "id": "s1",
+  "title": "屋脊上的光",
+  "out": "_work/gen/s1_v1.jpg",
+  "w": 1280,
+  "h": 720,
+  "seed": 101,
+  "model": "flux",
+  "prompt": "Extreme close-up photograph of the glazed ceramic roof ridge of Chen Clan Ancestral Hall in Guangzhou: a Shiwan pottery dragon and two opera figurines in vivid enamel glaze, weathered lime-plaster sculpture and dark roof tiles behind. Raking candle-warm golden light from the left turning into neon magenta and cyan rim light on the right edge, floating dust motes, shallow depth of field, 100mm macro lens, f/2.8, hyper detailed, cinematic still, amber to teal colour grade, 35mm film grain, no text, no letters, no watermark"
+ }
+]
